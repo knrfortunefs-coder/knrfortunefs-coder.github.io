@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.knrfortunefs.in/sitemap.xml
+Sitemap: https://www.knrfortunefs.in/Redsandalfarmlands/sitemap.xml

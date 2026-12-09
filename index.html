@@ -10,7 +10,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KNR Fortune Financial Services">
-<meta property="og:url" content="https://www.knrfortunefs.in/">
+<meta property="og:url" content="https://www.knrfoartunefs.in/">
 <meta property="og:title" content="Insurance &amp; Mutual Fund Advisor, Andhra Pradesh &amp; Telangana | KNR Fortune">
 <meta property="og:description" content="Life, health &amp; motor insurance, mutual funds, loans and real estate in Andhra Pradesh &amp; Telangana. IRDAI &amp; AMFI certified advisor. Free consultation.">
 <meta property="og:image" content="https://www.knrfortunefs.in/images/og-image.jpg">
@@ -533,6 +533,21 @@
   .yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:rgba(255,0,0,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px -6px rgba(0,0,0,.6);transition:transform .2s ease;}
   .yt-play svg{width:30px;height:30px;margin-left:3px;}
   .yt-lite:hover .yt-play{transform:translate(-50%,-50%) scale(1.08);}
+  /* ---------- CALL BACK BOX ---------- */
+  #callback{background:var(--cream);padding:52px 0 6px;}
+  .cb-box{display:grid;grid-template-columns:1fr 1.3fr;gap:34px;align-items:center;background:linear-gradient(135deg,var(--navy-800),var(--navy-900));color:var(--white);border:1px solid rgba(226,197,101,.4);border-radius:20px;padding:34px 38px;box-shadow:var(--shadow);}
+  .cb-box > *{min-width:0;}
+  .cb-text .eyebrow{color:var(--gold-400);margin-bottom:8px;}
+  .cb-text h2{font-size:clamp(1.3rem,2.4vw,1.75rem);color:var(--white);margin-bottom:8px;}
+  .cb-text p{color:var(--muted-light);font-size:.9rem;margin:0;}
+  .cb-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .cb-form .full{grid-column:1/-1;}
+  .cb-form input,.cb-form select{width:100%;padding:14px;border-radius:10px;border:1.5px solid transparent;font-family:'Poppins','Ramabhadra',sans-serif;font-size:.92rem;background:var(--white);color:var(--ink);}
+  .cb-form input:focus,.cb-form select:focus{outline:none;border-color:var(--gold-500);}
+  .cb-form .btn{width:100%;white-space:normal;text-align:center;}
+  #cbStatus{display:none;grid-column:1/-1;font-size:.88rem;font-weight:600;margin:2px 0 0;}
+  .cb-note{grid-column:1/-1;font-size:.74rem;color:var(--muted-light);margin:0;}
+
   /* ---------- HOW IT WORKS ---------- */
   #how{background:var(--white);}
   .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
@@ -575,6 +590,7 @@
     .svc-grid{grid-template-columns:repeat(2,1fr);}
     .why-grid{grid-template-columns:repeat(2,1fr);}
     .ql-grid{grid-template-columns:repeat(2,1fr);}
+    .cb-box{grid-template-columns:1fr;gap:22px;padding:28px 24px;}
     .how-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto;}
     .mf-points{grid-template-columns:repeat(2,1fr);}
     .testi-grid{grid-template-columns:repeat(2,1fr);}
@@ -592,6 +608,8 @@
     .rs-banner{flex-direction:column-reverse;text-align:center;padding:30px 22px;gap:20px;}
     .rs-logo{width:110px;height:110px;}
     .follow-btn{width:100%;justify-content:center;}
+    .cb-box{padding:24px 18px;}
+    .cb-form{grid-template-columns:1fr;}
     .career-form{padding:24px 18px;}
     .career-benefits{padding:26px 20px;}
     .career-form .form-actions .btn{width:100%;}
@@ -926,6 +944,32 @@
 <div class="coverage-strip">
   🌐 Serving clients across <strong>Andhra Pradesh &amp; Telangana</strong><span class="sep">·</span>తెలుగు మరియు English రెండింటిలో మాట్లాడతాము
 </div>
+
+<!-- ============ CALL BACK ============ -->
+<section id="callback" aria-label="Request a call back">
+  <div class="container">
+    <div class="cb-box reveal">
+      <div class="cb-text">
+        <div class="eyebrow">Free Call Back · ఉచిత కాల్ బ్యాక్</div>
+        <h2>Not sure where to start? We'll call you.</h2>
+        <p class="te">ఎక్కడ మొదలుపెట్టాలో తెలియదా? మీ పేరు, నంబర్ ఇవ్వండి — మేమే కాల్ చేస్తాము.</p>
+      </div>
+      <form class="cb-form" id="cbForm" novalidate>
+        <input type="text" id="cbName" placeholder="Your name · మీ పేరు" aria-label="Your name" autocomplete="name">
+        <input type="tel" id="cbPhone" placeholder="Mobile number · మొబైల్ నంబర్" aria-label="Mobile number" inputmode="numeric" autocomplete="tel">
+        <select id="cbTime" class="full" aria-label="Best time to call">
+          <option value="Any time">Best time to call · ఎప్పుడు కాల్ చేయాలి — Any time · ఎప్పుడైనా</option>
+          <option value="Morning (9-12)">Morning (9–12) · ఉదయం</option>
+          <option value="Afternoon (12-4)">Afternoon (12–4) · మధ్యాహ్నం</option>
+          <option value="Evening (4-8)">Evening (4–8) · సాయంత్రం</option>
+        </select>
+        <button type="submit" class="btn btn-gold full" id="cbSubmit">Call Me Back · నాకు కాల్ చేయండి</button>
+        <p id="cbStatus" role="status"></p>
+        <p class="cb-note">No obligation. We will only use your number to contact you about your enquiry.</p>
+      </form>
+    </div>
+  </div>
+</section>
 
 <!-- ============ QUICK LINKS ============ -->
 <section id="quick-links">
@@ -1907,6 +1951,37 @@
     b.parentNode.replaceChild(f, b);
     trackEvent('video_play', { video_id: id });
   });
+
+  // call back box: name + mobile only, emailed to the same inbox
+  (function(){
+    var form = document.getElementById('cbForm');
+    if(!form) return;
+    var st = document.getElementById('cbStatus');
+    var btn = document.getElementById('cbSubmit');
+    function say(msg, ok){ st.style.display = 'block'; st.style.color = ok ? '#7ee2a0' : '#ff9d9d'; st.textContent = msg; }
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var name = document.getElementById('cbName').value.trim();
+      var phone = document.getElementById('cbPhone').value.replace(/[\s-]/g,'');
+      var when = document.getElementById('cbTime').value;
+      if(!name){ say('Please enter your name. · దయచేసి మీ పేరు ఇవ్వండి.', false); return; }
+      if(!/^[0-9]{10}$/.test(phone)){ say('Please enter a valid 10-digit mobile number. · సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.', false); return; }
+      var label = btn.textContent; btn.textContent = 'Sending...'; btn.disabled = true;
+      try{
+        var res = await fetch('https://formsubmit.co/ajax/knrfortunefs@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ _subject: 'New CALL BACK Request - KNR Fortune Website', _template: 'table', _honey: '', Name: name, Mobile: phone, 'Best time to call': when })
+        });
+        if(!res.ok) throw new Error('send failed');
+        trackEvent('generate_lead', { form_name: 'callback' });
+        say('\u2713 Thank you! We will call you back soon. · ధన్యవాదాలు! మేము త్వరలో కాల్ చేస్తాము.', true);
+        form.reset();
+      } catch(err){
+        say('Something went wrong. Please call or WhatsApp us. · దయచేసి కాల్ లేదా WhatsApp చేయండి.', false);
+      } finally { btn.textContent = label; btn.disabled = false; }
+    });
+  })();
 
   // gallery lightbox
   function openLightbox(src){

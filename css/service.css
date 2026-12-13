@@ -33,6 +33,8 @@ p,li,span,h1,h2,h3,summary{overflow-wrap:break-word}
 .btn-outline{border-color:rgba(255,255,255,.5);color:#fff}
 .btn-navy{background:var(--navy-800);color:#fff}
 .btn-green{background:#1fae56;color:#fff}
+.btn-tg{background:#229ED9;color:#fff}
+.btn-share{background:#fff;color:var(--navy-900);border-color:var(--navy-800)}
 
 /* hero */
 .phero{background:radial-gradient(120% 100% at 80% -10%,#163a6b 0%,var(--navy-900) 58%),var(--navy-900);color:#fff;padding:128px 0 64px}
@@ -116,6 +118,9 @@ form.lead .btn{width:100%;white-space:normal;text-align:center}
 .other a:hover{transform:translateY(-3px)}
 .other a small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
 
+.chan{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.chan .btn{padding:12px 22px;font-size:.88rem}
+
 /* footer */
 footer{background:var(--navy-900);color:var(--muted-light);padding:48px 0 22px}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;margin-bottom:28px}
@@ -148,7 +153,7 @@ footer p{font-size:.86rem}
   .fgrid{grid-template-columns:1fr}
   .nav-call span{display:none}
   .nav-call{padding:9px 12px}
-  .ctas .btn{width:100%}
+  .ctas .btn,.chan .btn{width:100%}
   form.lead{padding:22px 18px}
   .floater{width:46px;height:46px}
   .floater svg{width:21px;height:21px}

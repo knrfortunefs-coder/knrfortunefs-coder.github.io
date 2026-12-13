@@ -7,7 +7,10 @@
     var a = e.target.closest ? e.target.closest('a') : null; if(!a) return;
     var h = a.getAttribute('href') || '';
     if(h.indexOf('tel:') === 0) trackEvent('call_click', { link_url: h });
+    else if(h.indexOf('wa.me/?text') > -1) trackEvent('share_click', { source: 'service_page' });
     else if(h.indexOf('wa.me/') > -1) trackEvent('whatsapp_click', { source: 'service_page' });
+    else if(h.indexOf('whatsapp.com/channel') > -1) trackEvent('channel_click', { platform: 'whatsapp' });
+    else if(h.indexOf('t.me/') > -1) trackEvent('channel_click', { platform: 'telegram' });
     else if(h.indexOf('Redsandalfarmlands') > -1) trackEvent('redsandal_click', { link_url: h });
     else if(/njw\.bz|tinyurl\.com|careinsurance\.com/.test(h)) trackEvent('partner_link_click', { link_url: h });
   });

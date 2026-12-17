@@ -38,7 +38,8 @@
 
   // ---------- SIP ----------
   function sipFV(P, ratePct, months){
-    var i = ratePct / 1200;
+    // yearly return -> equivalent monthly rate; each instalment is invested at the start of the month
+    var i = Math.pow(1 + ratePct / 100, 1 / 12) - 1;
     if(i === 0) return P * months;
     return P * ((Math.pow(1 + i, months) - 1) / i) * (1 + i);
   }
@@ -87,22 +88,26 @@
     $('emiWA').href = waLink('Hi, I checked the EMI calculator on your website: a loan of ' + inr(P) + ' at ' + rate + '% for ' + m + ' months gives an EMI of about ' + inr(emi) + '. Please help me find a suitable loan.');
   }
 
-  // ---------- Life cover ----------
+  // ---------- Life cover (needs-based) ----------
   function runCover(){
-    var inc = read('covIncome'), loans = read('covLoans'), goals = read('covGoals'), have = read('covExisting'), sav = read('covSavings');
-    var extra = loans + goals - have - sav;
-    var low = Math.max(inc * 10 + extra, 0), high = Math.max(inc * 15 + extra, 0);
-    $('covRange').textContent = short(low) + ' \u2013 ' + short(high);
-    $('covLow').textContent = inr(low);
-    $('covHigh').textContent = inr(high);
-    $('covIncomePart').textContent = short(inc * 10) + ' \u2013 ' + short(inc * 15);
-    $('covAdd').textContent = inr(loans + goals);
-    $('covLess').textContent = inr(have + sav);
-    $('covWA').href = waLink('Hi, the life cover calculator on your website suggests a cover of about ' + short(low) + ' to ' + short(high) + ' for me. Please suggest suitable term plans.');
+    var age = read('covAge'), exp = read('covExpense'), sav = read('covSavings'), loans = read('covLoans'),
+        goals = read('covGoals'), have = read('covExisting'),
+        g = read('covInfl') / 100, d = read('covReturn') / 100, ret = read('covRetire');
+    var years = Math.max(ret - age, 0), E = exp * 12, pv = 0;
+    for(var t = 0; t < years; t++){ pv += E * Math.pow(1 + g, t) / Math.pow(1 + d, t); }
+    var need = pv + loans + goals, avail = sav + have, extra = Math.max(need - avail, 0);
+    $('covExtra').textContent = extra > 0 ? short(extra) : '\u20b90';
+    $('covExtraFull').textContent = extra > 0 ? inr(extra) : 'You appear adequately covered on these numbers';
+    $('covYears').textContent = years + ' years (till age ' + ret + ')';
+    $('covExpPV').textContent = inr(pv);
+    $('covLoansOut').textContent = inr(loans + goals);
+    $('covNeed').textContent = inr(need);
+    $('covAvail').textContent = inr(avail);
+    $('covWA').href = waLink('Hi, the life cover calculator on your website shows an additional cover need of about ' + (extra > 0 ? short(extra) : 'nil') + ' (age ' + age + ', monthly expenses ' + inr(exp) + '). Please suggest suitable term plans.');
   }
 
   bind('sipAmt', runSIP, 'sip'); bind('sipRate', runSIP, 'sip'); bind('sipYears', runSIP, 'sip');
   bind('emiAmt', runEMI, 'emi'); bind('emiRate', runEMI, 'emi'); bind('emiMonths', runEMI, 'emi');
-  ['covIncome','covLoans','covGoals','covExisting','covSavings'].forEach(function(id){ bind(id, runCover, 'life_cover'); });
+  ['covAge','covExpense','covSavings','covLoans','covGoals','covExisting','covInfl','covReturn','covRetire'].forEach(function(id){ bind(id, runCover, 'life_cover'); });
   runSIP(); runEMI(); runCover();
 })();

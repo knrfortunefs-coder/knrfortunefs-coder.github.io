@@ -131,7 +131,7 @@
           "name": "Are these calculators accurate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They use standard formulas and are for illustration. SIP returns are assumptions and real results will differ; an EMI can vary with lender charges; the life cover figure is a rule-of-thumb estimate."
+            "text": "They use standard formulas and are for illustration. SIP returns are assumptions and real results will differ; an EMI can vary with lender charges; the life cover figure is an estimate based on the assumptions shown."
           }
         },
         {
@@ -152,6 +152,14 @@
         },
         {
           "@type": "Question",
+          "name": "How is the SIP value calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We convert your yearly return into an equivalent monthly rate and assume each instalment is invested at the start of the month. Different calculators use slightly different conventions, so small differences are normal."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How is the loan EMI calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -160,10 +168,10 @@
         },
         {
           "@type": "Question",
-          "name": "How much life cover do I need?",
+          "name": "How is the life cover worked out?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A common rule of thumb is 10–15 times your annual income, plus loans and future goals, minus your existing cover and savings. A detailed needs analysis may give a different figure — ask us for a free review."
+            "text": "We estimate the money your family would need for living expenses until your chosen age (allowing for growth in expenses and returns on the cover amount), add your loans and future goals, and subtract your savings and existing cover. You can change the assumptions; a detailed review may give a different figure."
           }
         }
       ]
@@ -197,7 +205,7 @@
 
 <section class="sec" id="sip">
   <div class="container">
-    <div class="head"><span class="eyebrow">SIP Calculator</span><h2 class="te">SIP తో మీ పెట్టుబడి ఎంత అవుతుంది?</h2><p>Estimated value if you invest a fixed amount every month at an assumed annual return. Real returns vary and are not guaranteed.</p></div>
+    <div class="head"><span class="eyebrow">SIP Calculator</span><h2 class="te">SIP తో మీ పెట్టుబడి ఎంత అవుతుంది?</h2><p>Estimated value if you invest a fixed amount every month at an assumed yearly return (converted to an equivalent monthly rate). Real returns vary and are not guaranteed.</p></div>
     <div class="calc">
       <div class="panel">
       <div class="field">
@@ -278,43 +286,63 @@
 
 <section class="sec" id="cover">
   <div class="container">
-    <div class="head"><span class="eyebrow">Life Cover Calculator</span><h2 class="te">మీకు ఎంత లైఫ్ కవర్ కావాలి?</h2><p>A quick rule-of-thumb estimate: 10–15 times annual income, plus loans and goals, minus existing cover and savings.</p></div>
+    <div class="head"><span class="eyebrow">Life Cover Calculator</span><h2 class="te">మీకు ఎంత లైఫ్ కవర్ కావాలి?</h2><p>A needs-based estimate of the additional life cover your family may need, from your age, expenses, savings, loans, goals and existing cover.</p></div>
     <div class="calc">
       <div class="panel">
       <div class="field">
-        <label for="covIncome">Annual income &middot; <span class="te">వార్షిక ఆదాయం</span></label>
-        <div class="inrow"><span class="aff">₹</span><input type="number" id="covIncome" min="0" max="1000000000" step="50000" value="600000" inputmode="decimal"><span class="aff"></span></div>
+        <label for="covAge">Your age &middot; <span class="te">మీ వయస్సు</span></label>
+        <div class="inrow"><span class="aff"></span><input type="number" id="covAge" min="18" max="70" step="1" value="35" inputmode="decimal"><span class="aff">yrs</span></div>
+        <input type="range" id="covAgeRange" min="18" max="70" step="1" value="35" aria-label="Your age slider">
       </div>
       <div class="field">
-        <label for="covLoans">Total loans &middot; <span class="te">మొత్తం లోన్లు</span></label>
-        <div class="inrow"><span class="aff">₹</span><input type="number" id="covLoans" min="0" max="1000000000" step="50000" value="0" inputmode="decimal"><span class="aff"></span></div>
-      </div>
-      <div class="field">
-        <label for="covGoals">Future goals (education, marriage, etc.) &middot; <span class="te">భవిష్యత్ లక్ష్యాలు</span></label>
-        <div class="inrow"><span class="aff">₹</span><input type="number" id="covGoals" min="0" max="1000000000" step="50000" value="0" inputmode="decimal"><span class="aff"></span></div>
-      </div>
-      <div class="field">
-        <label for="covExisting">Existing life cover &middot; <span class="te">ఇప్పటికే ఉన్న లైఫ్ కవర్</span></label>
-        <div class="inrow"><span class="aff">₹</span><input type="number" id="covExisting" min="0" max="1000000000" step="50000" value="0" inputmode="decimal"><span class="aff"></span></div>
+        <label for="covExpense">Monthly expenses &middot; <span class="te">నెలవారీ ఖర్చులు</span></label>
+        <div class="inrow"><span class="aff">₹</span><input type="number" id="covExpense" min="0" max="5000000" step="5000" value="70000" inputmode="decimal"><span class="aff"></span></div>
+        <input type="range" id="covExpenseRange" min="0" max="500000" step="5000" value="70000" aria-label="Monthly expenses slider">
       </div>
       <div class="field">
         <label for="covSavings">Savings &amp; investments &middot; <span class="te">పొదుపు, పెట్టుబడులు</span></label>
-        <div class="inrow"><span class="aff">₹</span><input type="number" id="covSavings" min="0" max="1000000000" step="50000" value="0" inputmode="decimal"><span class="aff"></span></div>
+        <div class="inrow"><span class="aff">₹</span><input type="number" id="covSavings" min="0" max="1000000000" step="50000" value="1000000" inputmode="decimal"><span class="aff"></span></div>
       </div>
+      <div class="field">
+        <label for="covLoans">Outstanding loans (if any) &middot; <span class="te">ఇంకా చెల్లించాల్సిన లోన్లు</span></label>
+        <div class="inrow"><span class="aff">₹</span><input type="number" id="covLoans" min="0" max="1000000000" step="50000" value="2500000" inputmode="decimal"><span class="aff"></span></div>
+      </div>
+      <div class="field">
+        <label for="covGoals">Future goals (education, marriage, etc.) &middot; <span class="te">భవిష్యత్ లక్ష్యాలు</span></label>
+        <div class="inrow"><span class="aff">₹</span><input type="number" id="covGoals" min="0" max="1000000000" step="50000" value="5000000" inputmode="decimal"><span class="aff"></span></div>
+      </div>
+      <div class="field">
+        <label for="covExisting">Existing life cover &middot; <span class="te">ఇప్పటికే ఉన్న లైఫ్ కవర్</span></label>
+        <div class="inrow"><span class="aff">₹</span><input type="number" id="covExisting" min="0" max="1000000000" step="50000" value="3500000" inputmode="decimal"><span class="aff"></span></div>
+      </div>
+      <details class="tbl" style="margin-top:6px"><summary>Assumptions &middot; అంచనాలు (change if you wish)</summary><div style="padding:16px 16px 4px">
+      <div class="field">
+        <label for="covInfl">Yearly growth in expenses (inflation) &middot; <span class="te">ఖర్చుల వార్షిక పెరుగుదల</span></label>
+        <div class="inrow"><span class="aff"></span><input type="number" id="covInfl" min="0" max="15" step="0.5" value="6" inputmode="decimal"><span class="aff">%</span></div>
+      </div>
+      <div class="field">
+        <label for="covReturn">Yearly return on the cover amount &middot; <span class="te">కవర్ మొత్తంపై వార్షిక రాబడి</span></label>
+        <div class="inrow"><span class="aff"></span><input type="number" id="covReturn" min="0" max="15" step="0.5" value="8" inputmode="decimal"><span class="aff">%</span></div>
+      </div>
+      <div class="field">
+        <label for="covRetire">Cover your family&#x27;s expenses until age &middot; <span class="te">ఏ వయస్సు వరకు ఖర్చులకు కవర్</span></label>
+        <div class="inrow"><span class="aff"></span><input type="number" id="covRetire" min="40" max="75" step="1" value="60" inputmode="decimal"><span class="aff">yrs</span></div>
+      </div>
+      </div></details>
       </div>
       <div class="result" aria-live="polite">
-        <h3>Suggested cover &middot; సూచించిన కవర్</h3>
-        <div class="big" id="covRange">—</div>
-        <div class="bigsub">estimated range for your family's protection</div>
+        <h3>Additional cover required &middot; అదనంగా అవసరమైన కవర్</h3>
+        <div class="big" id="covExtra">—</div>
+        <div class="bigsub" id="covExtraFull">—</div>
         <div class="rows">
-          <div class="rrow"><span>Income cover (10×–15×)</span><b id="covIncomePart">—</b></div>
-          <div class="rrow"><span>+ Loans &amp; goals</span><b id="covAdd">—</b></div>
-          <div class="rrow"><span>&minus; Existing cover &amp; savings</span><b id="covLess">—</b></div>
-          <div class="rrow"><span>Lower estimate</span><b id="covLow">—</b></div>
-          <div class="rrow"><span>Higher estimate</span><b id="covHigh">—</b></div>
+          <div class="rrow"><span>Expenses to cover</span><b id="covYears">—</b></div>
+          <div class="rrow"><span>Family expenses (today's value)</span><b id="covExpPV">—</b></div>
+          <div class="rrow"><span>+ Loans &amp; future goals</span><b id="covLoansOut">—</b></div>
+          <div class="rrow"><span>Total cover needed</span><b id="covNeed">—</b></div>
+          <div class="rrow"><span>&minus; Savings &amp; existing cover</span><b id="covAvail">—</b></div>
         </div>
         <a id="covWA" href="#" target="_blank" rel="noopener" class="btn btn-gold">Get term plan options on WhatsApp &middot; WhatsApp లో ప్లాన్లు</a>
-        <p class="small">A detailed needs analysis may give a different figure. Insurance is the subject matter of solicitation.</p>
+        <p class="small">An estimate based on the assumptions shown; a detailed review may give a different figure. Insurance is the subject matter of solicitation.</p>
       </div>
     </div>
   </div>
@@ -326,7 +354,7 @@
     <div class="faq">
       <details>
         <summary>Are these calculators accurate?</summary>
-        <div class="ans"><p>They use standard formulas and are for illustration. SIP returns are assumptions and real results will differ; an EMI can vary with lender charges; the life cover figure is a rule-of-thumb estimate.</p><p class="te">ఇవి ప్రామాణిక ఫార్ములాలతో పనిచేస్తాయి, అవగాహన కోసం మాత్రమే. SIP రాబడి ఊహ మాత్రమే — వాస్తవ ఫలితాలు వేరుగా ఉంటాయి; EMI లెండర్ ఛార్జీలను బట్టి మారవచ్చు; లైఫ్ కవర్ ఒక సాధారణ అంచనా మాత్రమే.</p></div>
+        <div class="ans"><p>They use standard formulas and are for illustration. SIP returns are assumptions and real results will differ; an EMI can vary with lender charges; the life cover figure is an estimate based on the assumptions shown.</p><p class="te">ఇవి ప్రామాణిక ఫార్ములాలతో పనిచేస్తాయి, అవగాహన కోసం మాత్రమే. SIP రాబడి ఊహ మాత్రమే — వాస్తవ ఫలితాలు వేరుగా ఉంటాయి; EMI లెండర్ ఛార్జీలను బట్టి మారవచ్చు; లైఫ్ కవర్ చూపిన అంచనాల ఆధారంగా వేసిన అంచనా మాత్రమే.</p></div>
       </details>
       <details>
         <summary>Is my data stored or shared?</summary>
@@ -337,12 +365,16 @@
         <div class="ans"><p>Nobody can predict returns. Try a cautious value and a more optimistic one, and plan around the cautious case. Mutual fund investments are subject to market risks.</p><p class="te">రాబడిని ఎవరూ ముందే చెప్పలేరు. జాగ్రత్తగా ఉన్న విలువను, కొంత ఎక్కువ విలువను ప్రయత్నించి, తక్కువ విలువ ఆధారంగా ప్రణాళిక వేసుకోండి. మ్యూచువల్ ఫండ్ పెట్టుబడులు మార్కెట్ రిస్క్‌కు లోబడి ఉంటాయి.</p></div>
       </details>
       <details>
+        <summary>How is the SIP value calculated?</summary>
+        <div class="ans"><p>We convert your yearly return into an equivalent monthly rate and assume each instalment is invested at the start of the month. Different calculators use slightly different conventions, so small differences are normal.</p><p class="te">మీ వార్షిక రాబడిని సమాన నెలవారీ రేటుగా మార్చి, ప్రతి నెల ఇన్‌స్టాల్‌మెంట్ నెల ప్రారంభంలో పెట్టుబడి అవుతుందని లెక్కిస్తాము. వేర్వేరు కాలిక్యులేటర్లు కొద్దిగా వేర్వేరు పద్ధతులు వాడతాయి కాబట్టి చిన్న తేడాలు సహజం.</p></div>
+      </details>
+      <details>
         <summary>How is the loan EMI calculated?</summary>
         <div class="ans"><p>On a reducing-balance basis: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the loan amount, r the monthly interest rate and n the number of months. Processing fees and other charges are not included.</p><p class="te">తగ్గుతున్న బ్యాలెన్స్ పద్ధతిలో: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1) — P లోన్ మొత్తం, r నెలవారీ వడ్డీ రేటు, n నెలల సంఖ్య. ప్రాసెసింగ్ ఫీజు, ఇతర ఛార్జీలు ఇందులో లేవు.</p></div>
       </details>
       <details>
-        <summary>How much life cover do I need?</summary>
-        <div class="ans"><p>A common rule of thumb is 10–15 times your annual income, plus loans and future goals, minus your existing cover and savings. A detailed needs analysis may give a different figure — ask us for a free review.</p><p class="te">సాధారణ నియమం: వార్షిక ఆదాయానికి 10–15 రెట్లు, దానికి లోన్లు, భవిష్యత్ లక్ష్యాలను కలిపి, ఇప్పటికే ఉన్న కవర్, పొదుపును తీసివేయడం. వివరణాత్మక విశ్లేషణలో వేరే మొత్తం రావచ్చు — ఉచిత సమీక్ష కోసం మమ్మల్ని అడగండి.</p></div>
+        <summary>How is the life cover worked out?</summary>
+        <div class="ans"><p>We estimate the money your family would need for living expenses until your chosen age (allowing for growth in expenses and returns on the cover amount), add your loans and future goals, and subtract your savings and existing cover. You can change the assumptions; a detailed review may give a different figure.</p><p class="te">మీరు ఎంచుకున్న వయస్సు వరకు కుటుంబ ఖర్చులకు కావలసిన మొత్తాన్ని (ఖర్చుల పెరుగుదల, కవర్‌పై రాబడిని పరిగణించి) అంచనా వేసి, దానికి లోన్లు, భవిష్యత్ లక్ష్యాలను కలిపి, మీ పొదుపు, ఇప్పటికే ఉన్న కవర్‌ను తీసివేస్తాము. అంచనాలను మార్చుకోవచ్చు; వివరణాత్మక సమీక్షలో వేరే మొత్తం రావచ్చు.</p></div>
       </details>
     </div>
   </div>

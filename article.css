@@ -1,0 +1,26 @@
+/* KNR Fortune - articles (loads after service.css) */
+.art{max-width:780px;margin:0 auto;padding:0 24px}
+.meta{font-size:.82rem;color:var(--muted-light);margin-top:6px}
+.meta b{color:var(--gold-300);font-weight:600}
+.summary{background:#fff;border:1px solid var(--cream-dark);border-radius:12px;padding:16px 20px;margin:0 0 28px;font-size:.92rem;color:var(--muted)}
+.summary b{color:var(--navy-900)}
+.art h2{font-size:1.5rem;margin:36px 0 12px;color:var(--navy-900)}
+.art p{font-size:1.02rem;color:#33445e;margin-bottom:14px}
+.art ul,.art ol{margin:0 0 18px 22px}
+.art li{margin-bottom:8px;color:#33445e;font-size:1rem}
+.art ul li{list-style:disc}.art ol li{list-style:decimal}
+.art table{margin:6px 0 22px;border:1px solid var(--cream-dark);border-radius:10px;overflow:hidden;background:#fff}
+.art th,.art td{text-align:left;white-space:normal;font-size:.92rem;padding:11px 14px}
+.keybox{background:#fff;border:1px solid var(--cream-dark);border-left:4px solid var(--gold-500);border-radius:12px;padding:18px 22px;margin:30px 0}
+.keybox h3{font-size:1.1rem;color:var(--navy-900);margin-bottom:10px}
+.keybox li{color:#33445e}
+.cta-box{background:linear-gradient(155deg,var(--navy-800),var(--navy-900));color:#fff;border-radius:18px;padding:28px;margin:34px 0;text-align:center}
+.cta-box h3{color:#fff;font-size:1.3rem;margin-bottom:8px}
+.cta-box p{color:var(--muted-light);margin-bottom:16px;font-size:.95rem}
+.cta-box .ctas{justify-content:center;margin-top:0}
+.cta-box .btn{padding:12px 22px;font-size:.88rem}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.hub .card{display:block}
+.hub .card .more{display:inline-block;margin-top:12px;font-weight:600;font-size:.86rem;color:var(--navy-800);text-decoration:underline}
+@media(max-width:900px){.hub{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hub{grid-template-columns:1fr}.cta-box .btn{width:100%}}
